@@ -373,8 +373,6 @@ def collect_diagnose_codes_in_columns(patients_data):
     """
     # List of columns
     columns = [
-        "cpr",
-        "first_pato_date",
         "ÆYY111 lav malignitetsgrad",
         "ÆYY113 høj malignitetsgrad",
         "P30611 ekscisionsbiopsi",
@@ -701,7 +699,6 @@ def move_columns(dataframe, insert_index, number_of_columns):
 # unique_content_values = blood_test_data['content'].unique()
 # print(unique_content_values)
 # ----
-
 
 # Read Medications data
 medicin_excels = read_excel_data_into_dataframe('medicin.xlsx')
