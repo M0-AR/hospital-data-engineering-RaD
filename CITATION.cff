@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "RenalInsight: Clinical Data Engineering for Renal-Cancer Research"
+type: software
+authors:
+  - name: "M0-AR"
+version: 1.0.0
+date-released: 2026-11-11
+license: MIT
+repository-code: "https://github.com/M0-AR/hospital-data-engineering-RaD"
+url: "https://m0-ar.github.io/hospital-data-engineering-RaD/"
+keywords:
+  - renal cancer
+  - clinical data
+  - data engineering
+  - redcap
+  - healthcare
+  - python
+abstract: >-
+  RenalInsight turns spreadsheets, PDF clinical notes and REDCap exports into
+  clean, analysis-ready cohort tables for renal-cancer research. It includes
+  unified search, PDF search, a cohort builder, REDCap expansion, validated
+  clinical models and a fully synthetic demo cohort.

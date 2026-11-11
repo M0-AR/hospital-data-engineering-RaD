@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security or data exposure
+    url: https://github.com/M0-AR/hospital-data-engineering-RaD/security/advisories/new
+    about: Report security problems and suspected data exposure privately.
+  - name: Read the beginner guide
+    url: https://github.com/M0-AR/hospital-data-engineering-RaD#-beginner-guide
+    about: Start here if you are new to clinical data engineering.

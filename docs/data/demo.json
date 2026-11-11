@@ -1,0 +1,528 @@
+{
+  "generated": "synthetic",
+  "cohort_size": 12,
+  "recurrence_rate": 33.3,
+  "stage_counts": {
+    "pT1a": 3,
+    "pT3a": 2,
+    "pT1b": 2,
+    "pT2a": 2,
+    "pT4": 1,
+    "pT3b": 1,
+    "pT2b": 1
+  },
+  "subtype_counts": {
+    "Clear cell RCC": 8,
+    "Papillary RCC": 2,
+    "Chromophobe RCC": 1,
+    "Oncocytoma": 1
+  },
+  "patients": [
+    {
+      "id": "DEMO-0001",
+      "age": 64,
+      "sex": "Male",
+      "stage": "pT1a",
+      "grade": "G2",
+      "leibovich": 2,
+      "subtype": "Clear cell RCC",
+      "recurrence": false,
+      "tumour_mm": 28,
+      "diagnosis": "2021-03-14",
+      "diagnosis_label": "March 2021",
+      "note_pages": 2,
+      "summary": "Clear cell RCC, pT1a, Fuhrman G2. Tumour 28 mm. Leibovich score 2.",
+      "visits": [
+        {
+          "date": "2021-03-14",
+          "label": "Diagnosis"
+        },
+        {
+          "date": "2021-04-04",
+          "label": "MDT decision"
+        },
+        {
+          "date": "2021-04-28",
+          "label": "Surgery"
+        },
+        {
+          "date": "2021-09-10",
+          "label": "Follow-up"
+        },
+        {
+          "date": "2022-03-14",
+          "label": "Surveillance"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-0002",
+      "age": 71,
+      "sex": "Female",
+      "stage": "pT3a",
+      "grade": "G3",
+      "leibovich": 6,
+      "subtype": "Clear cell RCC",
+      "recurrence": true,
+      "tumour_mm": 61,
+      "diagnosis": "2020-09-02",
+      "diagnosis_label": "September 2020",
+      "note_pages": 2,
+      "summary": "Clear cell RCC, pT3a, Fuhrman G3. Tumour 61 mm. Leibovich score 6.",
+      "visits": [
+        {
+          "date": "2020-09-02",
+          "label": "Diagnosis"
+        },
+        {
+          "date": "2020-09-23",
+          "label": "MDT decision"
+        },
+        {
+          "date": "2020-10-17",
+          "label": "Surgery"
+        },
+        {
+          "date": "2021-03-01",
+          "label": "Follow-up"
+        },
+        {
+          "date": "2021-09-02",
+          "label": "Surveillance"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-0003",
+      "age": 58,
+      "sex": "Male",
+      "stage": "pT1b",
+      "grade": "G2",
+      "leibovich": 3,
+      "subtype": "Papillary RCC",
+      "recurrence": false,
+      "tumour_mm": 41,
+      "diagnosis": "2022-01-20",
+      "diagnosis_label": "January 2022",
+      "note_pages": 2,
+      "summary": "Papillary RCC, pT1b, Fuhrman G2. Tumour 41 mm. Leibovich score 3.",
+      "visits": [
+        {
+          "date": "2022-01-20",
+          "label": "Diagnosis"
+        },
+        {
+          "date": "2022-02-10",
+          "label": "MDT decision"
+        },
+        {
+          "date": "2022-03-06",
+          "label": "Surgery"
+        },
+        {
+          "date": "2022-07-19",
+          "label": "Follow-up"
+        },
+        {
+          "date": "2023-01-20",
+          "label": "Surveillance"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-0004",
+      "age": 66,
+      "sex": "Female",
+      "stage": "pT2a",
+      "grade": "G3",
+      "leibovich": 5,
+      "subtype": "Clear cell RCC",
+      "recurrence": false,
+      "tumour_mm": 74,
+      "diagnosis": "2019-06-11",
+      "diagnosis_label": "June 2019",
+      "note_pages": 2,
+      "summary": "Clear cell RCC, pT2a, Fuhrman G3. Tumour 74 mm. Leibovich score 5.",
+      "visits": [
+        {
+          "date": "2019-06-11",
+          "label": "Diagnosis"
+        },
+        {
+          "date": "2019-07-02",
+          "label": "MDT decision"
+        },
+        {
+          "date": "2019-07-26",
+          "label": "Surgery"
+        },
+        {
+          "date": "2019-12-08",
+          "label": "Follow-up"
+        },
+        {
+          "date": "2020-06-10",
+          "label": "Surveillance"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-0005",
+      "age": 74,
+      "sex": "Male",
+      "stage": "pT4",
+      "grade": "G4",
+      "leibovich": 9,
+      "subtype": "Clear cell RCC",
+      "recurrence": true,
+      "tumour_mm": 96,
+      "diagnosis": "2020-02-06",
+      "diagnosis_label": "February 2020",
+      "note_pages": 2,
+      "summary": "Clear cell RCC, pT4, Fuhrman G4. Tumour 96 mm. Leibovich score 9.",
+      "visits": [
+        {
+          "date": "2020-02-06",
+          "label": "Diagnosis"
+        },
+        {
+          "date": "2020-02-27",
+          "label": "MDT decision"
+        },
+        {
+          "date": "2020-03-22",
+          "label": "Surgery"
+        },
+        {
+          "date": "2020-08-04",
+          "label": "Follow-up"
+        },
+        {
+          "date": "2021-02-05",
+          "label": "Surveillance"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-0006",
+      "age": 49,
+      "sex": "Female",
+      "stage": "pT1a",
+      "grade": "G1",
+      "leibovich": 1,
+      "subtype": "Chromophobe RCC",
+      "recurrence": false,
+      "tumour_mm": 22,
+      "diagnosis": "2023-04-27",
+      "diagnosis_label": "April 2023",
+      "note_pages": 2,
+      "summary": "Chromophobe RCC, pT1a, Fuhrman G1. Tumour 22 mm. Leibovich score 1.",
+      "visits": [
+        {
+          "date": "2023-04-27",
+          "label": "Diagnosis"
+        },
+        {
+          "date": "2023-05-18",
+          "label": "MDT decision"
+        },
+        {
+          "date": "2023-06-11",
+          "label": "Surgery"
+        },
+        {
+          "date": "2023-10-24",
+          "label": "Follow-up"
+        },
+        {
+          "date": "2024-04-26",
+          "label": "Surveillance"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-0007",
+      "age": 62,
+      "sex": "Male",
+      "stage": "pT3b",
+      "grade": "G3",
+      "leibovich": 7,
+      "subtype": "Clear cell RCC",
+      "recurrence": true,
+      "tumour_mm": 83,
+      "diagnosis": "2019-11-08",
+      "diagnosis_label": "November 2019",
+      "note_pages": 2,
+      "summary": "Clear cell RCC, pT3b, Fuhrman G3. Tumour 83 mm. Leibovich score 7.",
+      "visits": [
+        {
+          "date": "2019-11-08",
+          "label": "Diagnosis"
+        },
+        {
+          "date": "2019-11-29",
+          "label": "MDT decision"
+        },
+        {
+          "date": "2019-12-23",
+          "label": "Surgery"
+        },
+        {
+          "date": "2020-05-06",
+          "label": "Follow-up"
+        },
+        {
+          "date": "2020-11-07",
+          "label": "Surveillance"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-0008",
+      "age": 69,
+      "sex": "Female",
+      "stage": "pT2b",
+      "grade": "G2",
+      "leibovich": 4,
+      "subtype": "Papillary RCC",
+      "recurrence": false,
+      "tumour_mm": 68,
+      "diagnosis": "2022-07-15",
+      "diagnosis_label": "July 2022",
+      "note_pages": 2,
+      "summary": "Papillary RCC, pT2b, Fuhrman G2. Tumour 68 mm. Leibovich score 4.",
+      "visits": [
+        {
+          "date": "2022-07-15",
+          "label": "Diagnosis"
+        },
+        {
+          "date": "2022-08-05",
+          "label": "MDT decision"
+        },
+        {
+          "date": "2022-08-29",
+          "label": "Surgery"
+        },
+        {
+          "date": "2023-01-11",
+          "label": "Follow-up"
+        },
+        {
+          "date": "2023-07-15",
+          "label": "Surveillance"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-0009",
+      "age": 55,
+      "sex": "Male",
+      "stage": "pT1b",
+      "grade": "G2",
+      "leibovich": 3,
+      "subtype": "Clear cell RCC",
+      "recurrence": false,
+      "tumour_mm": 45,
+      "diagnosis": "2023-02-03",
+      "diagnosis_label": "February 2023",
+      "note_pages": 2,
+      "summary": "Clear cell RCC, pT1b, Fuhrman G2. Tumour 45 mm. Leibovich score 3.",
+      "visits": [
+        {
+          "date": "2023-02-03",
+          "label": "Diagnosis"
+        },
+        {
+          "date": "2023-02-24",
+          "label": "MDT decision"
+        },
+        {
+          "date": "2023-03-20",
+          "label": "Surgery"
+        },
+        {
+          "date": "2023-08-02",
+          "label": "Follow-up"
+        },
+        {
+          "date": "2024-02-03",
+          "label": "Surveillance"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-0010",
+      "age": 77,
+      "sex": "Female",
+      "stage": "pT3a",
+      "grade": "G4",
+      "leibovich": 8,
+      "subtype": "Clear cell RCC",
+      "recurrence": true,
+      "tumour_mm": 88,
+      "diagnosis": "2018-08-21",
+      "diagnosis_label": "August 2018",
+      "note_pages": 2,
+      "summary": "Clear cell RCC, pT3a, Fuhrman G4. Tumour 88 mm. Leibovich score 8.",
+      "visits": [
+        {
+          "date": "2018-08-21",
+          "label": "Diagnosis"
+        },
+        {
+          "date": "2018-09-11",
+          "label": "MDT decision"
+        },
+        {
+          "date": "2018-10-05",
+          "label": "Surgery"
+        },
+        {
+          "date": "2019-02-17",
+          "label": "Follow-up"
+        },
+        {
+          "date": "2019-08-21",
+          "label": "Surveillance"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-0011",
+      "age": 60,
+      "sex": "Male",
+      "stage": "pT1a",
+      "grade": "G1",
+      "leibovich": 0,
+      "subtype": "Oncocytoma",
+      "recurrence": false,
+      "tumour_mm": 19,
+      "diagnosis": "2024-01-12",
+      "diagnosis_label": "January 2024",
+      "note_pages": 2,
+      "summary": "Oncocytoma, pT1a, Fuhrman G1. Tumour 19 mm. Leibovich score 0.",
+      "visits": [
+        {
+          "date": "2024-01-12",
+          "label": "Diagnosis"
+        },
+        {
+          "date": "2024-02-02",
+          "label": "MDT decision"
+        },
+        {
+          "date": "2024-02-26",
+          "label": "Surgery"
+        },
+        {
+          "date": "2024-07-10",
+          "label": "Follow-up"
+        },
+        {
+          "date": "2025-01-11",
+          "label": "Surveillance"
+        }
+      ]
+    },
+    {
+      "id": "DEMO-0012",
+      "age": 63,
+      "sex": "Female",
+      "stage": "pT2a",
+      "grade": "G3",
+      "leibovich": 5,
+      "subtype": "Clear cell RCC",
+      "recurrence": false,
+      "tumour_mm": 70,
+      "diagnosis": "2021-10-05",
+      "diagnosis_label": "October 2021",
+      "note_pages": 2,
+      "summary": "Clear cell RCC, pT2a, Fuhrman G3. Tumour 70 mm. Leibovich score 5.",
+      "visits": [
+        {
+          "date": "2021-10-05",
+          "label": "Diagnosis"
+        },
+        {
+          "date": "2021-10-26",
+          "label": "MDT decision"
+        },
+        {
+          "date": "2021-11-19",
+          "label": "Surgery"
+        },
+        {
+          "date": "2022-04-03",
+          "label": "Follow-up"
+        },
+        {
+          "date": "2022-10-05",
+          "label": "Surveillance"
+        }
+      ]
+    }
+  ],
+  "series": [
+    {
+      "month": "2025-01",
+      "cohort": 120,
+      "hours_saved": 40
+    },
+    {
+      "month": "2025-02",
+      "cohort": 140,
+      "hours_saved": 49
+    },
+    {
+      "month": "2025-03",
+      "cohort": 160,
+      "hours_saved": 58
+    },
+    {
+      "month": "2025-04",
+      "cohort": 162,
+      "hours_saved": 67
+    },
+    {
+      "month": "2025-05",
+      "cohort": 182,
+      "hours_saved": 76
+    },
+    {
+      "month": "2025-06",
+      "cohort": 202,
+      "hours_saved": 85
+    },
+    {
+      "month": "2025-07",
+      "cohort": 204,
+      "hours_saved": 94
+    },
+    {
+      "month": "2025-08",
+      "cohort": 224,
+      "hours_saved": 103
+    },
+    {
+      "month": "2025-09",
+      "cohort": 244,
+      "hours_saved": 112
+    },
+    {
+      "month": "2025-10",
+      "cohort": 246,
+      "hours_saved": 121
+    },
+    {
+      "month": "2025-11",
+      "cohort": 266,
+      "hours_saved": 130
+    },
+    {
+      "month": "2025-12",
+      "cohort": 286,
+      "hours_saved": 139
+    }
+  ]
+}

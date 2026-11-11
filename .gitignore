@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Local analysis output
+outputs/
+tmp/
+*.log
+
+# Clinical data stays out of git by default
+*.xlsx
+*.xls
+*.csv
+*.pdf
+*.zip
+
+# The synthetic demo cohort is intentionally versioned
+!demo_data/
+!demo_data/**
+!demo_data/**/*.xlsx
+!demo_data/**/*.csv
+!demo_data/**/*.pdf
+!docs/data/*.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

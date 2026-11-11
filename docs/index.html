@@ -1,0 +1,1237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RenalInsight — renal cancer data, made understandable</title>
+<meta name="description" content="An open-source, privacy-first toolkit that turns messy renal-cancer spreadsheets, PDFs and REDCap exports into clean, analysis-ready data. Explore the interactive demo.">
+<link rel="canonical" href="https://m0-ar.github.io/hospital-data-engineering-RaD/">
+<meta name="theme-color" content="#07111a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RenalInsight">
+<meta property="og:title" content="RenalInsight — renal cancer data, made understandable">
+<meta property="og:description" content="Search notes, build cohorts and understand renal-cancer data without sending a single record to the cloud.">
+<meta property="og:url" content="https://m0-ar.github.io/hospital-data-engineering-RaD/">
+<meta property="og:image" content="https://m0-ar.github.io/hospital-data-engineering-RaD/assets/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RenalInsight — renal cancer data, made understandable">
+<meta name="twitter:description" content="A privacy-first toolkit for renal-cancer research. Interactive demo, beginner guide and live cohort.">
+<meta name="twitter:image" content="https://m0-ar.github.io/hospital-data-engineering-RaD/assets/social-preview.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "RenalInsight",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "description": "Privacy-first clinical data engineering for renal-cancer research: unified search, PDF note search, cohort building, REDCap expansion and clinical risk scoring.",
+  "url": "https://m0-ar.github.io/hospital-data-engineering-RaD/",
+  "codeRepository": "https://github.com/M0-AR/hospital-data-engineering-RaD",
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "M0-AR" }
+}
+</script>
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --bg:#07111a;
+  --bg-deep:#040b12;
+  --panel:rgba(13,31,45,.72);
+  --panel-strong:#0d1f2d;
+  --line:rgba(148,197,208,.16);
+  --text:#e8f4f6;
+  --muted:#9db6bf;
+  --teal:#2dd4bf;
+  --teal-soft:rgba(45,212,191,.14);
+  --blue:#38bdf8;
+  --coral:#fb7185;
+  --amber:#fbbf24;
+  --radius:18px;
+  --shadow:0 24px 80px rgba(0,0,0,.38);
+  --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--font);
+  color:var(--text);
+  background:
+    radial-gradient(1100px 600px at 82% -8%,rgba(45,212,191,.16),transparent 60%),
+    radial-gradient(900px 500px at 8% 18%,rgba(56,189,248,.13),transparent 62%),
+    radial-gradient(700px 500px at 60% 85%,rgba(251,113,133,.09),transparent 65%),
+    var(--bg);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%}
+button,input{font:inherit}
+button{cursor:pointer}
+::selection{background:rgba(45,212,191,.32);color:#fff}
+.skip{position:absolute;left:-9999px;top:0;background:var(--teal);color:#04211d;padding:.7rem 1rem;z-index:100;border-radius:0 0 10px 0}
+.skip:focus{left:0}
+.wrap{width:min(1180px,calc(100% - 2.5rem));margin-inline:auto}
+.section{padding:5.5rem 0;position:relative}
+.section-head{max-width:760px;margin-bottom:2.4rem}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.55rem;
+  font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
+  color:var(--teal);margin:0 0 .9rem
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--teal);display:inline-block}
+h1,h2,h3{line-height:1.12;letter-spacing:-.03em;margin:0}
+h1{font-size:clamp(2.5rem,6vw,4.7rem);font-weight:800}
+h2{font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:800}
+h3{font-size:1.12rem;letter-spacing:-.01em}
+p{margin:0 0 1rem}
+.lead{font-size:clamp(1.02rem,1.5vw,1.18rem);color:var(--muted);max-width:62ch}
+.mono{font-family:var(--mono)}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+.center{text-align:center;margin-inline:auto}
+.header{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(14px);
+  background:rgba(5,14,22,.72);
+  border-bottom:1px solid rgba(148,197,208,.1)
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:70px}
+.brand{display:flex;align-items:center;gap:.65rem;color:var(--text);font-weight:800;letter-spacing:-.02em}
+.brand:hover{text-decoration:none}
+.brand-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(145deg,rgba(45,212,191,.22),rgba(56,189,248,.1));border:1px solid rgba(45,212,191,.35)}
+.brand-mark svg{width:21px;height:21px}
+.nav-links{display:flex;align-items:center;gap:1.35rem;font-size:.9rem}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--text);text-decoration:none}
+.nav-cta{padding:.55rem .95rem;border-radius:10px;border:1px solid rgba(45,212,191,.4);color:var(--teal)!important;background:var(--teal-soft)}
+.menu-btn{display:none;background:none;border:0;color:var(--text);padding:.4rem}
+.hero{padding:4.2rem 0 3.2rem;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:3.2rem;align-items:center}
+.hero h1 span{background:linear-gradient(100deg,var(--teal),var(--blue) 55%,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin-top:1.4rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:1.9rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.78rem 1.15rem;border-radius:12px;font-weight:650;font-size:.94rem;
+  border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease,background .18s ease
+}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,var(--teal),#22b8cf);color:#04211d;box-shadow:0 12px 34px rgba(45,212,191,.25)}
+.btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.025)}
+.btn-ghost:hover{background:rgba(255,255,255,.06)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.3rem;max-width:520px}
+.stat{padding:1rem 0;border-top:1px solid var(--line)}
+.stat b{display:block;font-size:1.55rem;letter-spacing:-.03em;color:var(--text)}
+.stat span{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.viz-card{
+  position:relative;min-height:480px;border-radius:26px;overflow:hidden;
+  border:1px solid rgba(148,197,208,.22);
+  background:linear-gradient(160deg,rgba(10,28,41,.95),rgba(5,14,22,.96));
+  box-shadow:var(--shadow)
+}
+.viz-card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 35%,transparent 35%,rgba(4,11,18,.55) 100%)
+}
+#kidney-canvas,#kidney-fallback{position:absolute;inset:0;width:100%;height:100%;display:block}
+#kidney-canvas{touch-action:pan-y;cursor:grab}
+#kidney-canvas:active{cursor:grabbing}
+.viz-label{
+  position:absolute;z-index:2;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;
+  background:rgba(5,14,22,.78);border:1px solid var(--line);border-radius:999px;
+  padding:.35rem .7rem;color:var(--muted);backdrop-filter:blur(6px)
+}
+.viz-label.top{top:1rem;left:1rem}
+.viz-label.one{top:24%;right:8%}
+.viz-label.two{bottom:32%;left:7%}
+.viz-label.three{bottom:5.2rem;right:1rem;color:var(--teal);border-color:rgba(45,212,191,.35)}
+.viz-label .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-right:.4rem;box-shadow:0 0 12px var(--teal)}
+.viz-label.one .dot{background:var(--coral);box-shadow:0 0 12px var(--coral)}
+.viz-controls{position:absolute;z-index:3;left:1rem;bottom:1rem;display:flex;gap:.5rem}
+.viz-controls button{
+  border:1px solid var(--line);background:rgba(5,14,22,.75);color:var(--muted);
+  border-radius:9px;padding:.42rem .7rem;font-size:.78rem;backdrop-filter:blur(6px)
+}
+.viz-controls button:hover{color:var(--text);border-color:rgba(45,212,191,.45)}
+.trust{
+  display:flex;flex-wrap:wrap;gap:1.4rem;align-items:center;justify-content:center;
+  padding:1rem 0 0;color:var(--muted);font-size:.84rem
+}
+.trust span{display:inline-flex;align-items:center;gap:.45rem}
+.trust svg{width:16px;height:16px;color:var(--teal)}
+.logos{border-block:1px solid var(--line);padding:1.4rem 0;margin-top:3rem}
+.logos-inner{display:flex;flex-wrap:wrap;gap:1rem 2.4rem;align-items:center;justify-content:center;color:#6f8b96;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.feature{
+  padding:1.45rem;border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(160deg,rgba(16,38,54,.72),rgba(8,20,30,.72));
+  transition:transform .2s ease,border-color .2s ease
+}
+.feature:hover{transform:translateY(-3px);border-color:rgba(45,212,191,.35)}
+.feature-icon{width:40px;height:40px;border-radius:11px;background:var(--teal-soft);border:1px solid rgba(45,212,191,.28);display:grid;place-items:center;margin-bottom:1rem;color:var(--teal)}
+.feature-icon svg{width:20px;height:20px}
+.feature p{margin:.5rem 0 0;color:var(--muted);font-size:.92rem}
+.demo-shell{
+  display:grid;grid-template-columns:.86fr 1.14fr;gap:1.2rem;
+  border:1px solid var(--line);border-radius:24px;padding:1.2rem;
+  background:linear-gradient(160deg,rgba(13,31,45,.7),rgba(6,16,25,.78));
+  box-shadow:var(--shadow)
+}
+.demo-side{display:flex;flex-direction:column;gap:.85rem;min-width:0}
+.search-row{position:relative}
+.search-row svg{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted)}
+.search-row input{
+  width:100%;padding:.78rem .85rem .78rem 2.4rem;border-radius:11px;
+  border:1px solid var(--line);background:rgba(4,11,18,.7);color:var(--text);outline:none
+}
+.search-row input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(45,212,191,.13)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{border:1px solid var(--line);background:transparent;color:var(--muted);padding:.34rem .65rem;border-radius:999px;font-size:.76rem}
+.chip[aria-pressed="true"]{background:var(--teal-soft);border-color:rgba(45,212,191,.42);color:var(--teal)}
+.patient-list{display:flex;flex-direction:column;gap:.5rem;max-height:430px;overflow:auto;padding-right:.2rem}
+.patient-card{
+  display:grid;grid-template-columns:1fr auto;gap:.3rem .8rem;align-items:center;text-align:left;
+  border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;background:rgba(4,11,18,.45);color:var(--text)
+}
+.patient-card:hover{border-color:rgba(45,212,191,.4)}
+.patient-card[aria-current="true"]{border-color:rgba(45,212,191,.6);background:rgba(45,212,191,.08)}
+.patient-card b{font-size:.9rem}
+.patient-card .meta{font-size:.75rem;color:var(--muted)}
+.badge{font-size:.68rem;padding:.18rem .48rem;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.badge.low{color:var(--teal);border-color:rgba(45,212,191,.36);background:rgba(45,212,191,.1)}
+.badge.high{color:var(--coral);border-color:rgba(251,113,133,.36);background:rgba(251,113,133,.1)}
+.detail{
+  border:1px solid var(--line);border-radius:18px;padding:1.35rem;
+  background:radial-gradient(600px 300px at 90% 0%,rgba(45,212,191,.08),transparent 60%),rgba(4,11,18,.45);
+  min-height:420px
+}
+.detail-head{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;flex-wrap:wrap}
+.detail h3{font-size:1.45rem;letter-spacing:-.03em}
+.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:1.1rem 0}
+.detail-cell{border:1px solid var(--line);border-radius:10px;padding:.55rem .65rem;background:rgba(255,255,255,.02)}
+.detail-cell span{display:block;font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.detail-cell b{font-size:.92rem}
+.timeline{list-style:none;padding:0;margin:1.2rem 0 0;display:flex;flex-direction:column;gap:0}
+.timeline li{display:grid;grid-template-columns:90px 14px 1fr;gap:.55rem;align-items:start;min-height:38px;position:relative}
+.timeline time{font-family:var(--mono);font-size:.7rem;color:var(--muted);padding-top:.15rem}
+.timeline .node{width:9px;height:9px;border-radius:50%;background:var(--teal);margin-top:.36rem;box-shadow:0 0 0 4px rgba(45,212,191,.12);position:relative;z-index:1}
+.timeline li:not(:last-child) .node::after{content:"";position:absolute;top:12px;left:3.5px;width:2px;height:29px;background:linear-gradient(var(--teal),rgba(45,212,191,.08))}
+.timeline span{font-size:.84rem;color:#c8dbe0}
+.note{
+  margin-top:1.1rem;padding:.8rem .9rem;border-left:3px solid var(--amber);
+  background:rgba(251,191,36,.07);border-radius:0 10px 10px 0;color:#d9c9a3;font-size:.82rem
+}
+.learning{display:grid;grid-template-columns:.9fr 1.1fr;gap:2rem;align-items:start}
+.progress-card{border:1px solid var(--line);border-radius:20px;padding:1.5rem;background:var(--panel);position:sticky;top:96px}
+.ring{
+  --p:0;width:122px;height:122px;border-radius:50%;margin:0 auto 1rem;
+  background:conic-gradient(var(--teal) calc(var(--p)*1%),rgba(148,197,208,.12) 0);
+  display:grid;place-items:center;position:relative
+}
+.ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--panel-strong)}
+.ring b{position:relative;font-size:1.45rem}
+.progress-card p{text-align:center;font-size:.85rem;color:var(--muted);margin:.1rem 0 0}
+.steps{display:flex;flex-direction:column;gap:.65rem}
+.step{
+  display:grid;grid-template-columns:auto 1fr;gap:.9rem;border:1px solid var(--line);
+  border-radius:14px;padding:.9rem 1rem;background:rgba(4,11,18,.35)
+}
+.step input{width:18px;height:18px;margin-top:.22rem;accent-color:var(--teal)}
+.step h3{font-size:.98rem}
+.step p{font-size:.82rem;color:var(--muted);margin:.18rem 0 0}
+.step.done{border-color:rgba(45,212,191,.38);background:rgba(45,212,191,.06)}
+.step.done h3{color:var(--teal)}
+.quiz-card{
+  border:1px solid var(--line);border-radius:22px;padding:1.4rem;
+  background:radial-gradient(700px 300px at 100% 0%,rgba(56,189,248,.09),transparent 60%),var(--panel)
+}
+.quiz-top{display:flex;justify-content:space-between;gap:1rem;align-items:center;margin-bottom:1rem}
+.quiz-progress{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.quiz-question{font-size:1.15rem;font-weight:700;letter-spacing:-.02em;margin:0 0 1rem}
+.quiz-options{display:flex;flex-direction:column;gap:.5rem}
+.option{
+  text-align:left;border:1px solid var(--line);border-radius:11px;padding:.7rem .8rem;
+  background:rgba(4,11,18,.45);color:var(--text);font-size:.88rem;display:flex;gap:.6rem;align-items:flex-start
+}
+.option:hover{border-color:rgba(45,212,191,.4)}
+.option .key{font-family:var(--mono);font-size:.72rem;color:var(--muted);border:1px solid var(--line);padding:.05rem .32rem;border-radius:5px;flex:none;margin-top:.1rem}
+.option.correct{border-color:rgba(45,212,191,.65);background:rgba(45,212,191,.12)}
+.option.wrong{border-color:rgba(251,113,133,.6);background:rgba(251,113,133,.1)}
+.option:disabled{cursor:default;opacity:.86}
+.quiz-feedback{margin-top:.85rem;font-size:.85rem;color:var(--muted);min-height:44px}
+.quiz-feedback b{color:var(--text)}
+.quiz-actions{display:flex;justify-content:space-between;gap:.6rem;margin-top:1rem;align-items:center}
+.quiz-score{font-size:.8rem;color:var(--muted)}
+.roi-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.roi-form,.roi-out{border:1px solid var(--line);border-radius:20px;padding:1.4rem;background:var(--panel)}
+.field{margin-bottom:1.05rem}
+.field label{display:flex;justify-content:space-between;gap:1rem;font-size:.82rem;color:var(--muted);margin-bottom:.35rem}
+.field output{color:var(--text);font-family:var(--mono)}
+.field input[type="range"]{width:100%;accent-color:var(--teal)}
+.roi-out{display:flex;flex-direction:column;justify-content:center;gap:1rem;background:radial-gradient(500px 240px at 100% 0%,rgba(45,212,191,.1),transparent 60%),var(--panel)}
+.roi-number b{display:block;font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-.04em;color:var(--teal);line-height:1.1}
+.roi-number span{font-size:.76rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.roi-note{font-size:.73rem;color:#708b95;margin:0}
+.arch{
+  border:1px solid var(--line);border-radius:20px;padding:1.4rem;background:rgba(4,11,18,.45);
+  font-family:var(--mono);font-size:.8rem;color:#b7d3da;overflow:auto;white-space:pre;line-height:1.75
+}
+.arch .t{color:var(--teal)}
+.arch .b{color:var(--blue)}
+.arch .c{color:var(--coral)}
+.faq-list{display:flex;flex-direction:column;gap:.55rem;max-width:900px}
+details{border:1px solid var(--line);border-radius:12px;background:rgba(4,11,18,.4);padding:.9rem 1rem}
+summary{cursor:pointer;font-weight:650;font-size:.94rem;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--teal);font-weight:400}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);font-size:.88rem;margin:.65rem 0 0}
+.cta{
+  border:1px solid rgba(45,212,191,.3);border-radius:24px;padding:2.4rem;
+  background:radial-gradient(700px 300px at 50% 0%,rgba(45,212,191,.16),transparent 65%),rgba(8,20,30,.75);
+  text-align:center
+}
+.cta h2{margin-bottom:.7rem}
+.cta p{max-width:60ch;margin-inline:auto;color:var(--muted)}
+.cta .hero-actions{justify-content:center}
+.footer{border-top:1px solid var(--line);padding:2rem 0 2.6rem;color:var(--muted);font-size:.83rem}
+.footer-grid{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.footer a{color:var(--muted)}
+.footer a:hover{color:var(--text)}
+.footer-links{display:flex;gap:1.2rem;flex-wrap:wrap}
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.visible{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+@media (max-width:960px){
+  .hero-grid,.learning,.demo-shell,.roi-grid{grid-template-columns:1fr}
+  .hero-grid{gap:2rem}
+  .viz-card{min-height:390px}
+  .feature-grid{grid-template-columns:repeat(2,1fr)}
+  .progress-card{position:static}
+}
+@media (max-width:680px){
+  .wrap{width:min(100% - 1.4rem,1180px)}
+  .section{padding:3.6rem 0}
+  .nav-links{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;align-items:flex-start;background:rgba(5,14,22,.98);padding:1rem 1.2rem 1.3rem;border-bottom:1px solid var(--line)}
+  .nav-links.open{display:flex}
+  .menu-btn{display:block}
+  .stats{grid-template-columns:repeat(3,1fr);gap:.6rem}
+  .stat b{font-size:1.2rem}
+  .feature-grid{grid-template-columns:1fr}
+  .detail-grid{grid-template-columns:repeat(2,1fr)}
+  .timeline li{grid-template-columns:76px 12px 1fr}
+  .viz-label.one,.viz-label.two{display:none}
+  .viz-card{min-height:340px}
+  .hero{padding-top:2.6rem}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="RenalInsight home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5c3.2 0 5.5 2.6 5.5 6.2 0 4.9-3.1 8.8-7.2 8.8-3.1 0-5.3-2.2-5.3-5 0-2.1 1.2-3.7 2.7-4.6 1.2-.7 1.8-1.6 1.8-3 0-1.4 1-2.4 2.5-2.4Z"/><path d="M9.2 11.2c-1.7.1-3.4 1.4-3.4 3.4 0 2.4 1.9 4.9 4.7 4.9"/></svg>
+      </span>
+      RenalInsight
+    </a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+      <a href="#demo">Live demo</a>
+      <a href="#learn">Learning path</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#impact">Impact</a>
+      <a href="https://github.com/M0-AR/hospital-data-engineering-RaD" target="_blank" rel="noopener">GitHub</a>
+      <a class="nav-cta" href="https://github.com/M0-AR/hospital-data-engineering-RaD#-beginner-guide" target="_blank" rel="noopener">Beginner guide</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Open-source clinical data engineering</p>
+        <h1>Renal-cancer data,<br><span>made understandable.</span></h1>
+        <p class="lead">RenalInsight turns spreadsheets, PDF notes and REDCap exports into one clean, searchable cohort — and keeps every record on your own computer.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#demo">Explore the live cohort
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#quiz">Take the 2-minute quiz</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b data-count="12">12</b><span>synthetic patients</span></div>
+          <div class="stat"><b data-count="6">6</b><span>tidy event tables</span></div>
+          <div class="stat"><b>0</b><span>records in the cloud</span></div>
+        </div>
+      </div>
+      <div class="viz-card" aria-label="Interactive 3D kidney visualisation">
+        <canvas id="kidney-canvas"></canvas>
+        <canvas id="kidney-fallback" aria-hidden="true"></canvas>
+        <span class="viz-label top"><span class="dot"></span>Live 3D model</span>
+        <span class="viz-label one"><span class="dot"></span>Tumour · 28 mm</span>
+        <span class="viz-label two">Cohort · 12 patients</span>
+        <span class="viz-label three">Local only · no upload</span>
+        <div class="viz-controls">
+          <button type="button" id="toggle-spin" aria-pressed="true">Pause spin</button>
+          <button type="button" id="reset-view">Reset view</button>
+        </div>
+      </div>
+    </div>
+    <div class="trust">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4.4-2.9 8.2-7 9-4.1-.8-7-4.6-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg> Privacy-first by design</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg> Reads Excel, CSV and PDF</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18"/></svg> MIT licensed</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0Z"/><path d="M12 7v5l3 2"/></svg> Reproducible outputs</span>
+    </div>
+  </div>
+  <div class="logos">
+    <div class="wrap logos-inner">
+      <span>Renal cell carcinoma</span><span>REDCap exports</span><span>Clinical notes</span><span>Pathology</span><span>Microbiology</span><span>Blood tests</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">One toolkit, six jobs</p>
+      <h2>Stop stitching files together by hand.</h2>
+      <p class="lead">Every module does one clinical-data job well, and they compose into a repeatable pipeline.</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature reveal">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div>
+        <h3>Unified patient search</h3>
+        <p>Search medication, microbiology, pathology, vitals, diagnoses and blood tests across every patient folder at once.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg></div>
+        <h3>PDF note search</h3>
+        <p>Find a phrase inside clinical notes and jump straight to the page, without opening a dozen PDF viewers.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></div>
+        <h3>Analysis-ready cohorts</h3>
+        <p>Explode repeated events into tidy long tables plus a one-row-per-patient summary that opens in any BI tool.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/><path d="M17 15l3 3-3 3"/></svg></div>
+        <h3>REDCap expansion</h3>
+        <p>Turn list-like REDCap cells into one row per microbiology, medication, diagnosis, pathology or blood event.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 4.5-3.2 8.4-8 9-4.8-.6-8-4.5-8-9V7l8-4Z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Clinical scoring</h3>
+        <p>Fuhrman grouping, Leibovich recurrence score and validated patient models with guardrails against bad input.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+        <h3>Desktop apps</h3>
+        <p>Three lightweight GUI tools let non-programmers search tables, inspect blood-test timelines and search notes.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="demo">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Live, synthetic demo</p>
+      <h2>Meet the cohort.</h2>
+      <p class="lead">Twelve fully synthetic patients, six event tables and realistic clinical structure. No real person is represented here.</p>
+    </div>
+    <div class="demo-shell reveal">
+      <div class="demo-side">
+        <div class="search-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <label for="cohort-search" class="small muted" style="position:absolute;left:-9999px">Search the synthetic cohort</label>
+          <input id="cohort-search" type="search" placeholder="Search ID, subtype, stage or note text…" autocomplete="off">
+        </div>
+        <div class="chips" role="group" aria-label="Filter patients">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All 12</button>
+          <button class="chip" type="button" data-filter="Clear cell RCC" aria-pressed="false">Clear cell</button>
+          <button class="chip" type="button" data-filter="Papillary RCC" aria-pressed="false">Papillary</button>
+          <button class="chip" type="button" data-filter="recurrence" aria-pressed="false">Recurrence</button>
+        </div>
+        <div class="patient-list" id="patient-list" role="list"></div>
+        <p class="small muted" id="demo-status" aria-live="polite">Loading synthetic cohort…</p>
+      </div>
+      <div class="detail" id="patient-detail" aria-live="polite">
+        <div class="detail-head">
+          <div>
+            <p class="eyebrow" style="margin-bottom:.3rem">Patient record</p>
+            <h3 id="detail-id">DEMO-0001</h3>
+          </div>
+          <span class="badge low" id="detail-badge">Low risk</span>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-cell"><span>Age / sex</span><b id="detail-age">64 · Male</b></div>
+          <div class="detail-cell"><span>Stage</span><b id="detail-stage">pT1a</b></div>
+          <div class="detail-cell"><span>Grade</span><b id="detail-grade">G2</b></div>
+          <div class="detail-cell"><span>Subtype</span><b id="detail-subtype">Clear cell RCC</b></div>
+          <div class="detail-cell"><span>Tumour</span><b id="detail-tumour">28 mm</b></div>
+          <div class="detail-cell"><span>Leibovich</span><b id="detail-leibovich">2 / 11</b></div>
+        </div>
+        <h4 style="margin:.4rem 0 0;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Synthetic care timeline</h4>
+        <ul class="timeline" id="detail-timeline"></ul>
+        <div class="note" id="detail-note">Synthetic follow-up note. No real patient data is shown or stored.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="learn">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Beginner to confident</p>
+      <h2>A learning path that actually sticks.</h2>
+      <p class="lead">Four short milestones take you from “what is a cohort?” to running a reproducible clinical-data pipeline. Tick them off as you go.</p>
+    </div>
+    <div class="learning">
+      <aside class="progress-card reveal">
+        <div class="ring" id="progress-ring" style="--p:0"><b id="progress-value">0%</b></div>
+        <h3 style="text-align:center;font-size:1rem">Your progress</h3>
+        <p id="progress-copy">0 of 4 milestones complete</p>
+        <p class="small" style="margin-top:1rem;text-align:left;color:#78949e">Progress is stored only in this browser. Nothing is sent anywhere.</p>
+      </aside>
+      <div class="steps">
+        <label class="step reveal">
+          <input type="checkbox" data-step="hygiene">
+          <span><h3>1 · Protect the data</h3><p>Learn why real patient data never belongs in a repository, and how the synthetic demo keeps practice safe.</p></span>
+        </label>
+        <label class="step reveal">
+          <input type="checkbox" data-step="run">
+          <span><h3>2 · Run the toolkit</h3><p>Install the package, generate the demo cohort, search a note and build your first tidy summary.</p></span>
+        </label>
+        <label class="step reveal">
+          <input type="checkbox" data-step="clinical">
+          <span><h3>3 · Read the clinical model</h3><p>Understand stage, grade and the Leibovich score — and what each one does and does not predict.</p></span>
+        </label>
+        <label class="step reveal">
+          <input type="checkbox" data-step="ship">
+          <span><h3>4 · Ship it safely</h3><p>Run the test suite, read the CI checks and publish the static site with GitHub Pages.</p></span>
+        </label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="quiz">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Two-minute check</p>
+      <h2>Do you think like a clinical data engineer?</h2>
+      <p class="lead">Six questions, immediate explanations, no sign-up. A score of 5 or 6 means you already understand the essentials.</p>
+    </div>
+    <div class="quiz-card reveal">
+      <div class="quiz-top">
+        <span class="quiz-progress" id="quiz-progress">Question 1 of 6</span>
+        <span class="quiz-score" id="quiz-score" aria-live="polite">Score 0</span>
+      </div>
+      <p class="quiz-question" id="quiz-question">Loading question…</p>
+      <div class="quiz-options" id="quiz-options"></div>
+      <div class="quiz-feedback" id="quiz-feedback" aria-live="polite">Choose the answer you think is best.</div>
+      <div class="quiz-actions">
+        <button class="btn btn-ghost" type="button" id="quiz-reset">Start over</button>
+        <button class="btn btn-primary" type="button" id="quiz-next" hidden>Next question</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="impact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Business case</p>
+      <h2>What is manual chart review costing you?</h2>
+      <p class="lead">A simple estimate. Adjust the three inputs to match your team; the maths updates instantly.</p>
+    </div>
+    <div class="roi-grid">
+      <div class="roi-form reveal">
+        <div class="field">
+          <label for="roi-records"><span>Records reviewed per year</span><output id="roi-records-out">1,200</output></label>
+          <input type="range" id="roi-records" min="100" max="10000" step="100" value="1200">
+        </div>
+        <div class="field">
+          <label for="roi-minutes"><span>Minutes saved per record</span><output id="roi-minutes-out">18 min</output></label>
+          <input type="range" id="roi-minutes" min="2" max="60" step="1" value="18">
+        </div>
+        <div class="field">
+          <label for="roi-rate"><span>Loaded staff cost per hour</span><output id="roi-rate-out">€55</output></label>
+          <input type="range" id="roi-rate" min="20" max="150" step="5" value="55">
+        </div>
+        <p class="roi-note">Assumes a 7.5-hour working day. This is an illustration, not a promise of savings.</p>
+      </div>
+      <div class="roi-out reveal">
+        <div class="roi-number"><b id="roi-hours">360 h</b><span>hours returned per year</span></div>
+        <div class="roi-number"><b id="roi-money">€19,800</b><span>equivalent staff time</span></div>
+        <div class="roi-number"><b id="roi-days">48 days</b><span>of focused work</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="architecture">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Under the hood</p>
+      <h2>Small modules. Clear data flow.</h2>
+      <p class="lead">No hidden services. Files go in, tidy tables and auditable summaries come out.</p>
+    </div>
+    <div class="arch reveal"><span class="t">patient folders</span>            <span class="t">one REDCap CSV</span>
+  │  xlsx + pdf                 │
+  ▼                            ▼
+<span class="b">search / pdf</span>               <span class="b">redcap</span>
+  │                            │
+  ├────────────┬───────────────┤
+  ▼            ▼               ▼
+<span class="c">cohort.py</span>     <span class="c">clinical models</span>   <span class="c">summary.json</span>
+  │            │               │
+  └────────────┴───────┬───────┘
+                       ▼
+          <span class="t">CSV · XLSX · JSON · tests</span></div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Questions</p>
+      <h2>Good to know.</h2>
+    </div>
+    <div class="faq-list">
+      <details class="reveal">
+        <summary>Is any real patient data on this site?</summary>
+        <p>No. Every patient, note, laboratory value and pathology report shown here is generated. The repository ships only synthetic demo data, and the privacy test fails the build if CPR-like identifiers ever appear.</p>
+      </details>
+      <details class="reveal">
+        <summary>Does it work with our REDCap export?</summary>
+        <p>The REDCap module expects a CSV with a record identifier and repeated-event columns stored as lists. It expands those lists into one row per event, which is the shape most analysis tools expect.</p>
+      </details>
+      <details class="reveal">
+        <summary>Do I need to know Python?</summary>
+        <p>Not for the demo or the three desktop apps. The command line is optional, and the beginner guide walks through every command one line at a time.</p>
+      </details>
+      <details class="reveal">
+        <summary>Is the Leibovich score a diagnosis?</summary>
+        <p>No. It estimates recurrence risk after surgery for clear-cell renal-cell carcinoma. It supports a conversation; it does not replace staging, pathology review or clinical judgement.</p>
+      </details>
+      <details class="reveal">
+        <summary>Can I use it in a hospital?</summary>
+        <p>The code runs locally and is MIT licensed, so you can evaluate it freely. Before clinical deployment, complete your own information-governance, validation and security review. The project does not claim regulatory approval.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="start">
+  <div class="wrap">
+    <div class="cta reveal">
+      <p class="eyebrow" style="justify-content:center">Start in under five minutes</p>
+      <h2>Clone it. Generate the demo. See the cohort.</h2>
+      <p>Everything you need is in the repository: a beginner guide, a synthetic cohort, tests and a working static site.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/M0-AR/hospital-data-engineering-RaD" target="_blank" rel="noopener">Open the repository</a>
+        <a class="btn btn-ghost" href="https://github.com/M0-AR/hospital-data-engineering-RaD#-beginner-guide" target="_blank" rel="noopener">Read the beginner guide</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <strong style="color:var(--text)">RenalInsight</strong><br>
+      Clinical data engineering for renal-cancer research.<br>
+      MIT licensed · synthetic demo only.
+    </div>
+    <div class="footer-links">
+      <a href="#demo">Demo</a>
+      <a href="#learn">Learn</a>
+      <a href="#quiz">Quiz</a>
+      <a href="https://github.com/M0-AR/hospital-data-engineering-RaD" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/M0-AR/hospital-data-engineering-RaD/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const menuBtn = document.getElementById('menu-btn');
+const navLinks = document.getElementById('nav-links');
+menuBtn.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', String(open));
+});
+navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  navLinks.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+}));
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+const counters = document.querySelectorAll('[data-count]');
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = Number(el.dataset.count);
+    if (reduceMotion || target === 0) { el.textContent = String(target); counterObserver.unobserve(el); return; }
+    const start = performance.now();
+    const tick = (now) => {
+      const progress = Math.min((now - start) / 900, 1);
+      el.textContent = String(Math.round(target * (1 - Math.pow(1 - progress, 3))));
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    counterObserver.unobserve(el);
+  });
+}, { threshold: 0.6 });
+counters.forEach(el => counterObserver.observe(el));
+
+const fallback = document.getElementById('kidney-fallback');
+const canvas = document.getElementById('kidney-canvas');
+let fallbackActive = true;
+let fallbackFrame = 0;
+const fallbackCtx = fallback.getContext('2d');
+const fallbackPoints = [];
+for (let i = 0; i < 420; i++) {
+  const theta = Math.random() * Math.PI * 2;
+  const phi = Math.acos(2 * Math.random() - 1);
+  const r = 0.85 + Math.random() * 0.22;
+  fallbackPoints.push({
+    x: r * Math.sin(phi) * Math.cos(theta) * 1.35,
+    y: r * Math.cos(phi) * 0.95,
+    z: r * Math.sin(phi) * Math.sin(theta) * 0.62,
+    s: Math.random() * 1.4 + 0.4
+  });
+}
+function drawFallback(t) {
+  if (!fallbackActive) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = fallback.clientWidth, h = fallback.clientHeight;
+  if (fallback.width !== w * dpr || fallback.height !== h * dpr) {
+    fallback.width = w * dpr; fallback.height = h * dpr;
+  }
+  fallbackCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  fallbackCtx.clearRect(0, 0, w, h);
+  const cx = w / 2, cy = h / 2, scale = Math.min(w, h) * 0.3;
+  const angle = reduceMotion ? 0.6 : t * 0.00035;
+  fallbackPoints.forEach(p => {
+    const x = p.x * Math.cos(angle) - p.z * Math.sin(angle);
+    const z = p.x * Math.sin(angle) + p.z * Math.cos(angle);
+    const perspective = 1 / (1.9 - z * 0.5);
+    const px = cx + x * scale * perspective;
+    const py = cy + p.y * scale * perspective;
+    const alpha = Math.max(0.12, Math.min(0.8, perspective * 0.55));
+    fallbackCtx.fillStyle = `rgba(45,212,191,${alpha})`;
+    fallbackCtx.beginPath();
+    fallbackCtx.arc(px, py, p.s * perspective, 0, Math.PI * 2);
+    fallbackCtx.fill();
+  });
+  const pulse = 1 + Math.sin(t * 0.002) * 0.08;
+  fallbackCtx.fillStyle = 'rgba(251,113,133,.85)';
+  fallbackCtx.shadowColor = 'rgba(251,113,133,.8)';
+  fallbackCtx.shadowBlur = 18;
+  fallbackCtx.beginPath();
+  fallbackCtx.arc(cx + scale * 0.42, cy + scale * 0.38, 7 * pulse, 0, Math.PI * 2);
+  fallbackCtx.fill();
+  fallbackCtx.shadowBlur = 0;
+  fallbackFrame = requestAnimationFrame(drawFallback);
+}
+fallbackFrame = requestAnimationFrame(drawFallback);
+
+let spinEnabled = true;
+document.getElementById('toggle-spin').addEventListener('click', (event) => {
+  spinEnabled = !spinEnabled;
+  event.currentTarget.setAttribute('aria-pressed', String(spinEnabled));
+  event.currentTarget.textContent = spinEnabled ? 'Pause spin' : 'Resume spin';
+  if (window.__resetKidneyView) window.__resetKidneyView();
+});
+
+try {
+  const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+  if (canvas.clientWidth > 0) {
+    fallbackActive = false;
+    cancelAnimationFrame(fallbackFrame);
+    fallback.style.display = 'none';
+    canvas.style.display = 'block';
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+    camera.position.set(0, 0.2, 5.2);
+    const group = new THREE.Group();
+    scene.add(group);
+
+    const geometry = new THREE.SphereGeometry(1, 48, 36);
+    const positions = geometry.attributes.position;
+    const vertex = new THREE.Vector3();
+    for (let i = 0; i < positions.count; i++) {
+      vertex.fromBufferAttribute(positions, i);
+      const dent = Math.exp(-Math.pow((vertex.x + 0.75) * 3.4, 2)) * 0.28;
+      vertex.x *= 1.36;
+      vertex.y *= 0.94;
+      vertex.z *= 0.68;
+      vertex.x -= dent;
+      vertex.y += Math.sin(vertex.x * 3.1) * 0.03;
+      positions.setXYZ(i, vertex.x, vertex.y, vertex.z);
+    }
+    geometry.computeVertexNormals();
+    const shell = new THREE.Mesh(
+      geometry,
+      new THREE.MeshPhysicalMaterial({
+        color: 0x1a7f8c, metalness: 0.15, roughness: 0.32,
+        transparent: true, opacity: 0.32, clearcoat: 0.8, clearcoatRoughness: 0.4,
+        emissive: 0x0a3f49, emissiveIntensity: 0.9
+      })
+    );
+    group.add(shell);
+    const wire = new THREE.Mesh(
+      geometry,
+      new THREE.MeshBasicMaterial({ color: 0x2dd4bf, wireframe: true, transparent: true, opacity: 0.1 })
+    );
+    wire.scale.setScalar(1.006);
+    group.add(wire);
+
+    const tumour = new THREE.Group();
+    const tumourMat = new THREE.MeshStandardMaterial({
+      color: 0xfb7185, emissive: 0x7f1d2d, emissiveIntensity: 1.3, roughness: 0.35
+    });
+    const blob = new THREE.Mesh(new THREE.IcosahedronGeometry(0.16, 2), tumourMat);
+    blob.position.set(0.52, 0.42, 0.28);
+    tumour.add(blob);
+    for (let i = 0; i < 5; i++) {
+      const mini = new THREE.Mesh(new THREE.IcosahedronGeometry(0.05 + Math.random() * 0.03, 1), tumourMat);
+      mini.position.set(
+        0.52 + (Math.random() - 0.5) * 0.28,
+        0.42 + (Math.random() - 0.5) * 0.24,
+        0.28 + (Math.random() - 0.5) * 0.2
+      );
+      tumour.add(mini);
+    }
+    group.add(tumour);
+
+    const particleCount = 520;
+    const particlePositions = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount; i++) {
+      const radius = 1.7 + Math.random() * 0.9;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      particlePositions[i * 3] = Math.sin(phi) * Math.cos(theta) * radius * 1.2;
+      particlePositions[i * 3 + 1] = Math.cos(phi) * radius * 0.8;
+      particlePositions[i * 3 + 2] = Math.sin(phi) * Math.sin(theta) * radius * 0.7;
+    }
+    const particleGeometry = new THREE.BufferGeometry();
+    particleGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+    const particles = new THREE.Points(
+      particleGeometry,
+      new THREE.PointsMaterial({ color: 0x38bdf8, size: 0.018, transparent: true, opacity: 0.55, depthWrite: false })
+    );
+    group.add(particles);
+
+    scene.add(new THREE.AmbientLight(0x9be7dd, 0.75));
+    const key = new THREE.PointLight(0x2dd4bf, 22, 12);
+    key.position.set(2.4, 2.2, 3);
+    scene.add(key);
+    const rim = new THREE.PointLight(0xfb7185, 16, 10);
+    rim.position.set(-2.4, -1.4, 2);
+    scene.add(rim);
+    const fill = new THREE.DirectionalLight(0x93c5fd, 1.2);
+    fill.position.set(-1, 2, 4);
+    scene.add(fill);
+
+    let dragging = false, lastX = 0, lastY = 0, rotationX = 0, rotationY = 0, targetScale = 1;
+    const baseRotation = 0.35;
+    group.rotation.x = 0.12;
+    group.rotation.y = baseRotation;
+
+    const resize = () => {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    };
+    new ResizeObserver(resize).observe(canvas);
+    resize();
+
+    canvas.addEventListener('pointerdown', (event) => {
+      dragging = true; lastX = event.clientX; lastY = event.clientY;
+      canvas.setPointerCapture(event.pointerId);
+    });
+    canvas.addEventListener('pointermove', (event) => {
+      if (!dragging) return;
+      rotationY += (event.clientX - lastX) * 0.006;
+      rotationX += (event.clientY - lastY) * 0.006;
+      rotationX = Math.max(-0.9, Math.min(0.9, rotationX));
+      lastX = event.clientX; lastY = event.clientY;
+    });
+    canvas.addEventListener('pointerup', () => { dragging = false; });
+    canvas.addEventListener('pointercancel', () => { dragging = false; });
+    canvas.addEventListener('wheel', (event) => {
+      event.preventDefault();
+      targetScale = Math.max(0.75, Math.min(1.55, targetScale - event.deltaY * 0.0006));
+    }, { passive: false });
+
+    const reset = () => {
+      rotationX = 0; rotationY = 0; targetScale = 1;
+      group.rotation.x = 0.12; group.rotation.y = baseRotation;
+    };
+    window.__resetKidneyView = reset;
+    document.getElementById('reset-view').addEventListener('click', reset);
+
+    let last = performance.now();
+    const animate = (now) => {
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      if (spinEnabled && !reduceMotion && !dragging) rotationY += dt * 0.22;
+      group.rotation.y += (rotationY + baseRotation - group.rotation.y) * 0.08;
+      group.rotation.x += (rotationX + 0.12 - group.rotation.x) * 0.08;
+      const scale = 1 + Math.sin(now * 0.0012) * 0.012;
+      group.scale.setScalar(scale);
+      camera.position.z += (5.2 / targetScale - camera.position.z) * 0.08;
+      tumour.rotation.y += dt * 0.5;
+      const pulse = 1 + Math.sin(now * 0.0035) * 0.12;
+      blob.scale.setScalar(pulse);
+      tumourMat.emissiveIntensity = 1.2 + Math.sin(now * 0.0035) * 0.35;
+      particles.rotation.y -= dt * 0.03;
+      renderer.render(scene, camera);
+      requestAnimationFrame(animate);
+    };
+    requestAnimationFrame(animate);
+  }
+} catch (error) {
+  fallback.style.display = 'block';
+  canvas.style.display = 'none';
+}
+
+const formatDate = (iso) => {
+  const date = new Date(iso + 'T12:00:00');
+  return date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+};
+const riskLabel = (patient) => {
+  if (patient.recurrence) return ['High risk', 'high'];
+  if (patient.leibovich >= 4) return ['Intermediate', 'high'];
+  return ['Low risk', 'low'];
+};
+
+const patientList = document.getElementById('patient-list');
+const demoStatus = document.getElementById('demo-status');
+const searchInput = document.getElementById('cohort-search');
+let patients = [];
+let activeFilter = 'all';
+let activePatient = null;
+
+function renderResults() {
+  const query = searchInput.value.trim().toLowerCase();
+  const filtered = patients.filter(patient => {
+    const matchesFilter = activeFilter === 'all'
+      || (activeFilter === 'recurrence' ? patient.recurrence : patient.subtype === activeFilter);
+    if (!matchesFilter) return false;
+    if (!query) return true;
+    return [patient.id, patient.subtype, patient.stage, patient.sex, patient.summary, patient.diagnosis_label]
+      .join(' ').toLowerCase().includes(query);
+  });
+  if (filtered.length && (!activePatient || !filtered.some(patient => patient.id === activePatient.id))) {
+    selectPatient(filtered[0]);
+    return;
+  }
+  patientList.innerHTML = '';
+  if (!filtered.length) {
+    patientList.innerHTML = '<p class="small muted" style="padding:.8rem">No synthetic patient matches that search.</p>';
+  }
+  filtered.forEach(patient => {
+    const [label, tone] = riskLabel(patient);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'patient-card';
+    button.setAttribute('role', 'listitem');
+    button.setAttribute('aria-current', String(activePatient && activePatient.id === patient.id));
+    button.innerHTML = `<span><b>${patient.id}</b><span class="meta"> · ${patient.subtype} · ${patient.stage}</span></span><span class="badge ${tone}">${label}</span>`;
+    button.addEventListener('click', () => selectPatient(patient));
+    patientList.appendChild(button);
+  });
+  demoStatus.textContent = `${filtered.length} of ${patients.length} synthetic patients shown`;
+}
+
+function selectPatient(patient) {
+  activePatient = patient;
+  document.getElementById('detail-id').textContent = patient.id;
+  document.getElementById('detail-age').textContent = `${patient.age} · ${patient.sex}`;
+  document.getElementById('detail-stage').textContent = patient.stage;
+  document.getElementById('detail-grade').textContent = patient.grade;
+  document.getElementById('detail-subtype').textContent = patient.subtype;
+  document.getElementById('detail-tumour').textContent = `${patient.tumour_mm} mm`;
+  document.getElementById('detail-leibovich').textContent = `${patient.leibovich} / 11`;
+  const [label, tone] = riskLabel(patient);
+  const badge = document.getElementById('detail-badge');
+  badge.textContent = label;
+  badge.className = `badge ${tone}`;
+  const timeline = document.getElementById('detail-timeline');
+  timeline.innerHTML = '';
+  patient.visits.forEach(visit => {
+    const li = document.createElement('li');
+    li.innerHTML = `<time datetime="${visit.date}">${formatDate(visit.date)}</time><span class="node" aria-hidden="true"></span><span>${visit.label}</span>`;
+    timeline.appendChild(li);
+  });
+  document.getElementById('detail-note').textContent =
+    `Synthetic note: ${patient.summary} ${patient.note_pages} PDF pages are searchable. No real patient data is shown.`;
+  renderResults();
+}
+
+function setFilter(filter, button) {
+  activeFilter = filter;
+  document.querySelectorAll('.chip').forEach(chip => chip.setAttribute('aria-pressed', String(chip === button)));
+  renderResults();
+}
+
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => setFilter(chip.dataset.filter, chip));
+});
+searchInput.addEventListener('input', renderResults);
+
+fetch('data/demo.json')
+  .then(response => {
+    if (!response.ok) throw new Error('demo data unavailable');
+    return response.json();
+  })
+  .then(data => {
+    patients = data.patients;
+    demoStatus.textContent = `${patients.length} synthetic patients loaded`;
+    if (patients.length) selectPatient(patients[0]);
+  })
+  .catch(() => {
+    demoStatus.textContent = 'Demo data could not be loaded. Open the site through GitHub Pages or a local web server.';
+    patientList.innerHTML = '<p class="small muted" style="padding:.8rem">Run <span class="mono">python3 -m http.server</span> inside the docs folder, then reload.</p>';
+  });
+
+const quiz = [
+  {
+    question: 'What does a pathological stage of pT1a usually describe?',
+    options: [
+      'A tumour 4 cm or smaller, confined to the kidney',
+      'A tumour that has spread to the adrenal gland',
+      'Any tumour with positive surgical margins',
+      'A tumour graded G4 on Fuhrman'
+    ],
+    answer: 0,
+    explanation: 'pT1a is a T1 tumour of 4 cm or less, limited to the kidney. The “p” means the stage came from pathology.'
+  },
+  {
+    question: 'What is the Fuhrman grade actually grading?',
+    options: [
+      'Tumour size in centimetres',
+      'Nuclear and cellular features under the microscope',
+      'The number of metastatic sites',
+      'Serum creatinine before surgery'
+    ],
+    answer: 1,
+    explanation: 'Fuhrman grade describes nuclear size, shape and nucleolar prominence. In this toolkit grades 1–2 and 3–4 are grouped for analysis.'
+  },
+  {
+    question: 'The Leibovich score is used to estimate…',
+    options: [
+      'Kidney function after nephrectomy',
+      'Recurrence risk after surgery for clear-cell RCC',
+      'The chance a biopsy is benign',
+      'Response to immunotherapy'
+    ],
+    answer: 1,
+    explanation: 'The Leibovich score combines tumour stage, size, grade, necrosis and other features to estimate recurrence risk after nephrectomy for clear-cell RCC.'
+  },
+  {
+    question: 'A REDCap cell contains ["E. coli", "No growth"]. What should a tidy table do with it?',
+    options: [
+      'Keep it as one text string',
+      'Delete the second value',
+      'Create one row per event, aligned with the other list columns',
+      'Split it into two patients'
+    ],
+    answer: 2,
+    explanation: 'Repeated events become long-format rows. The tidy-data rule is one event per row, with the patient identifier repeated so the data stays analysable.'
+  },
+  {
+    question: 'What is the safest default for real patient data in a public repository?',
+    options: [
+      'Commit it if the repository is private for now',
+      'Encrypt the CSV and commit the password separately',
+      'Never commit it; use synthetic or de-identified data outside the repo',
+      'Rename the columns and commit it'
+    ],
+    answer: 2,
+    explanation: 'Removing a name is not de-identification. Real clinical data stays in a governed environment; a public repo should contain synthetic data only.'
+  },
+  {
+    question: 'Which output does the cohort builder produce?',
+    options: [
+      'A single PDF report',
+      'Tidy event tables plus a one-row-per-patient summary',
+      'A trained machine-learning model',
+      'A cloud database'
+    ],
+    answer: 1,
+    explanation: 'The cohort command writes one long table per event type and a wide summary with one row per patient, ready for CSV, Excel or BI tools.'
+  }
+];
+
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+const quizQuestion = document.getElementById('quiz-question');
+const quizOptions = document.getElementById('quiz-options');
+const quizFeedback = document.getElementById('quiz-feedback');
+const quizProgress = document.getElementById('quiz-progress');
+const quizScoreEl = document.getElementById('quiz-score');
+const quizNext = document.getElementById('quiz-next');
+
+function renderQuestion() {
+  quizAnswered = false;
+  const item = quiz[quizIndex];
+  quizProgress.textContent = `Question ${quizIndex + 1} of ${quiz.length}`;
+  quizQuestion.textContent = item.question;
+  quizOptions.innerHTML = '';
+  quizNext.hidden = true;
+  quizFeedback.textContent = 'Choose the answer you think is best.';
+  quizNext.textContent = quizIndex === quiz.length - 1 ? 'See result' : 'Next question';
+  item.options.forEach((option, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'option';
+    button.innerHTML = `<span class="key">${String.fromCharCode(65 + index)}</span><span>${option}</span>`;
+    button.addEventListener('click', () => answerQuestion(index, button));
+    quizOptions.appendChild(button);
+  });
+}
+
+function answerQuestion(index, button) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const item = quiz[quizIndex];
+  const buttons = [...quizOptions.querySelectorAll('.option')];
+  buttons.forEach((optionButton, optionIndex) => {
+    optionButton.disabled = true;
+    if (optionIndex === item.answer) optionButton.classList.add('correct');
+    if (optionIndex === index && index !== item.answer) optionButton.classList.add('wrong');
+  });
+  if (index === item.answer) {
+    quizScore += 1;
+    quizFeedback.innerHTML = `<b>Correct.</b> ${item.explanation}`;
+  } else {
+    quizFeedback.innerHTML = `<b>Not quite.</b> ${item.explanation}`;
+  }
+  quizScoreEl.textContent = `Score ${quizScore}`;
+  quizNext.hidden = false;
+}
+
+quizNext.addEventListener('click', () => {
+  if (quizIndex < quiz.length - 1) {
+    quizIndex += 1;
+    renderQuestion();
+  } else {
+    quizQuestion.textContent = quizScore === quiz.length
+      ? 'Perfect score. You think like a clinical data engineer.'
+      : quizScore >= 4
+        ? 'Solid result. You have the essentials.'
+        : 'Good start. The beginner guide fills the gaps.';
+    quizOptions.innerHTML = '';
+    quizFeedback.innerHTML = `You scored <b>${quizScore} / ${quiz.length}</b>. Revisit the learning path, then try again.`;
+    quizProgress.textContent = 'Quiz complete';
+    quizNext.hidden = true;
+  }
+});
+
+document.getElementById('quiz-reset').addEventListener('click', () => {
+  quizIndex = 0;
+  quizScore = 0;
+  quizScoreEl.textContent = 'Score 0';
+  renderQuestion();
+});
+
+renderQuestion();
+
+const stepInputs = [...document.querySelectorAll('[data-step]')];
+const progressRing = document.getElementById('progress-ring');
+const progressValue = document.getElementById('progress-value');
+const progressCopy = document.getElementById('progress-copy');
+const storeKey = 'renalinsight-progress';
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storeKey) || '[]');
+    stepInputs.forEach(input => { input.checked = saved.includes(input.dataset.step); });
+  } catch (error) {
+    stepInputs.forEach(input => { input.checked = false; });
+  }
+  updateProgress();
+}
+
+function updateProgress() {
+  const done = stepInputs.filter(input => input.checked);
+  const pct = Math.round((done.length / stepInputs.length) * 100);
+  progressRing.style.setProperty('--p', pct);
+  progressValue.textContent = `${pct}%`;
+  progressCopy.textContent = `${done.length} of ${stepInputs.length} milestones complete`;
+  stepInputs.forEach(input => input.closest('.step').classList.toggle('done', input.checked));
+  try {
+    localStorage.setItem(storeKey, JSON.stringify(done.map(input => input.dataset.step)));
+  } catch (error) {}
+}
+
+stepInputs.forEach(input => input.addEventListener('change', updateProgress));
+loadProgress();
+
+const roiRecords = document.getElementById('roi-records');
+const roiMinutes = document.getElementById('roi-minutes');
+const roiRate = document.getElementById('roi-rate');
+const numberFormat = new Intl.NumberFormat('en-GB');
+
+function updateRoi() {
+  const records = Number(roiRecords.value);
+  const minutes = Number(roiMinutes.value);
+  const rate = Number(roiRate.value);
+  const hours = (records * minutes) / 60;
+  const money = hours * rate;
+  const days = hours / 7.5;
+  document.getElementById('roi-records-out').textContent = numberFormat.format(records);
+  document.getElementById('roi-minutes-out').textContent = `${minutes} min`;
+  document.getElementById('roi-rate-out').textContent = `€${rate}`;
+  document.getElementById('roi-hours').textContent = `${numberFormat.format(Math.round(hours))} h`;
+  document.getElementById('roi-money').textContent = `€${numberFormat.format(Math.round(money))}`;
+  document.getElementById('roi-days').textContent = `${numberFormat.format(Math.round(days))} days`;
+}
+
+[roiRecords, roiMinutes, roiRate].forEach(input => input.addEventListener('input', updateRoi));
+updateRoi();
+</script>
+</body>
+</html>
